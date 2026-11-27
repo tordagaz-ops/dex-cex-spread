@@ -395,7 +395,7 @@ MCP_LOCALE=ru python -m mcp_dex_cex_spread
 ## Тесты
 
 ```bash
-pytest              # 154 тестов без сети: юнит, инструменты, сквозные
+pytest              # 155 тестов без сети: юнит, инструменты, сквозные
 pytest -m live      # 10 живых тестов против DexScreener, Bybit, OKX и Binance
 ```
 

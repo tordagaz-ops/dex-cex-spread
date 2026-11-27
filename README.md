@@ -383,7 +383,7 @@ missing value falls back to English rather than failing.
 ## Tests
 
 ```bash
-pytest              # 154 offline tests: unit, tools, end-to-end — no network
+pytest              # 155 offline tests: unit, tools, end-to-end — no network
 pytest -m live      # 10 live tests against DexScreener, Bybit, OKX and Binance
 ```
 

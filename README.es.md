@@ -394,7 +394,7 @@ cae al inglés en lugar de fallar.
 ## Tests
 
 ```bash
-pytest              # 154 tests sin red: unidad, herramientas, extremo a extremo
+pytest              # 155 tests sin red: unidad, herramientas, extremo a extremo
 pytest -m live      # 10 tests en vivo contra DexScreener, Bybit, OKX y Binance
 ```
 
