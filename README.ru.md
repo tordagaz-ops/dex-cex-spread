@@ -116,6 +116,35 @@ docker run --rm -i dex-cex-spread
 
 ---
 
+## Развёртывание на Render (бесплатно)
+
+В репозитории лежит Blueprint `render.yaml`, поэтому сервер поднимается на
+публичном HTTPS-адресе без API-ключа, без карты и без Docker.
+
+1. Открой панель Render и нажми **New -> Blueprint**
+   (<https://dashboard.render.com/blueprints>).
+2. Подключи GitHub и дай Render доступ к этому репозиторию.
+3. Выбери репозиторий и нажми **Apply**. Render прочитает `render.yaml`:
+   сборка `pip install .`, запуск `python -m mcp_dex_cex_spread`, проверка `/health`.
+4. Когда первая сборка закончится (2-4 минуты), открой адрес, который покажет
+   Render: `https://dex-cex-spread.onrender.com`.
+
+Эта страница — «человеческий» вид сервера: на ней перечислены все инструменты.
+MCP-эндпоинт: `https://dex-cex-spread.onrender.com/mcp` (Streamable HTTP), то есть запись
+клиента выглядит так:
+
+```json
+{"mcpServers": {"dex-cex-spread": {"url": "https://dex-cex-spread.onrender.com/mcp"}}}
+```
+
+`curl https://dex-cex-spread.onrender.com/health` возвращает число инструментов — самый
+быстрый способ убедиться, что развёртывание живо.
+
+Про бесплатный тариф: инстанс засыпает после 15 минут без трафика, поэтому
+следующий запрос идёт около 50 секунд; 512 МБ памяти этому серверу хватает. Если
+переименуешь сервис или привяжешь свой домен, поменяй и `MCP_PUBLIC_HOST` в
+`render.yaml`, иначе проверка Host ответит `421`.
+
 ## Как вызывать
 
 **Тикер, который разрешается честно.** `ETH` закреплён за
@@ -366,7 +395,7 @@ MCP_LOCALE=ru python -m mcp_dex_cex_spread
 ## Тесты
 
 ```bash
-pytest              # 113 тестов без сети: юнит, инструменты, сквозные
+pytest              # 154 тестов без сети: юнит, инструменты, сквозные
 pytest -m live      # 10 живых тестов против DexScreener, Bybit, OKX и Binance
 ```
 

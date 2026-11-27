@@ -13,7 +13,6 @@ postponed-annotations module turns every argument into an opaque string.
 
 import asyncio
 import math
-import os
 import time
 from datetime import datetime, timezone
 from typing import Annotated, Any
@@ -24,6 +23,7 @@ from pydantic import Field
 
 from . import pins
 from .core import UpstreamError, err
+from .hosting import serve, transport_from_env
 from .i18n import Locale
 from .resolve import (
     REASON_NO_POOL,
@@ -927,16 +927,8 @@ def build_server(
 
 
 def main() -> None:
-    transport = (os.environ.get("MCP_TRANSPORT") or "stdio").strip().lower()
-    server = build_server()
-    if transport in ("stdio", ""):
-        server.run("stdio")
-    elif transport == "sse":
-        server.run("sse")
-    elif transport in ("http", "streamable-http", "streamable_http"):
-        server.run("streamable-http")
-    else:
-        server.run("stdio")
+    """Entry point used by ``python -m mcp_dex_cex_spread`` and the console script."""
+    serve(build_server(), transport_from_env(), name=SERVER_NAME)
 
 
 if __name__ == "__main__":

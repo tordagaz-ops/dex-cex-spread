@@ -112,6 +112,34 @@ writable volume.
 
 ---
 
+## Deploy to Render (free)
+
+The repository ships a `render.yaml` Blueprint, so the server runs on a public
+HTTPS URL with no API key, no card and no Docker step.
+
+1. Open the Render dashboard and press **New -> Blueprint**
+   (<https://dashboard.render.com/blueprints>).
+2. Connect GitHub and give Render access to this repository.
+3. Select the repository and press **Apply**. Render reads `render.yaml`:
+   build `pip install .`, start `python -m mcp_dex_cex_spread`, health check `/health`.
+4. When the first build finishes (2-4 minutes), open the URL Render shows:
+   `https://dex-cex-spread.onrender.com`.
+
+That page is the human view of the server: it lists every tool. The MCP endpoint is
+`https://dex-cex-spread.onrender.com/mcp` (Streamable HTTP), so a client entry looks like:
+
+```json
+{"mcpServers": {"dex-cex-spread": {"url": "https://dex-cex-spread.onrender.com/mcp"}}}
+```
+
+`curl https://dex-cex-spread.onrender.com/health` answers with the tool count, which is the
+quickest way to prove the deployment is alive.
+
+Free-plan notes: the instance sleeps after 15 minutes without traffic, so the next
+request takes about 50 seconds; 512 MB is enough for this server. If you rename the
+service or attach a domain, also update `MCP_PUBLIC_HOST` in `render.yaml`, or the
+Host check answers `421`.
+
 ## Calling it
 
 **A ticker that resolves honestly.** `ETH` is pinned to
@@ -355,7 +383,7 @@ missing value falls back to English rather than failing.
 ## Tests
 
 ```bash
-pytest              # 113 offline tests: unit, tools, end-to-end — no network
+pytest              # 154 offline tests: unit, tools, end-to-end — no network
 pytest -m live      # 10 live tests against DexScreener, Bybit, OKX and Binance
 ```
 

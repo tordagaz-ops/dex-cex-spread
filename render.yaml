@@ -1,0 +1,27 @@
+# Render Blueprint for dex-cex-spread.
+#
+# Render reads this file when you create a Blueprint from the repository
+# (Dashboard -> New -> Blueprint). Nothing here is secret: the MCP server reads
+# only public DEX and exchange endpoints, so it is deployable by anyone who can
+# read the repo.
+services:
+  - type: web
+    name: dex-cex-spread
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: pip install .
+    startCommand: python -m mcp_dex_cex_spread
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: MCP_TRANSPORT
+        value: http
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      # The public hostname the MCP endpoint answers on. Render also exports
+      # RENDER_EXTERNAL_HOSTNAME (accepted too), this makes the expected name
+      # explicit -- and survives a rename only if both agree.
+      - key: MCP_PUBLIC_HOST
+        value: dex-cex-spread.onrender.com
