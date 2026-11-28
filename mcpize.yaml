@@ -14,19 +14,5 @@ startCommand:
   args:
   - -m
   - mcp_dex_cex_spread
-pricing:
-  protocol: x402
-  network: base
-  recipient: '0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637'
-  asset: usdc
-  tools:
-  - name: resolve_token
-    price: '0.01'
-  - name: compare_price
-    price: '0.02'
-  - name: scan_spreads
-    price: '0.03'
-  - name: pool_liquidity
-    price: '0.01'
-  - name: list_venues
-    price: '0.01'
+# Free to use, no payment required. Donations (USDC or ETH on Base):
+# 0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637
